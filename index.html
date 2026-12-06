@@ -468,7 +468,7 @@ button{cursor:pointer;border:none;background:none}
   <button class="tb-btn" id="btnSalvar" onclick="saveP()" title="Salvar paciente (Ctrl+S)">Salvar</button>
   <button class="tb-btn" id="btnPDF" onclick="genPDF()" title="Gerar PDF (Ctrl+Shift+S)">PDF</button>
   <button class="tb-btn" id="btnImprimir" onclick="window.print()" title="Imprimir (Ctrl+P)">Imprimir</button>
-  <button class="tb-btn" id="btnCopiarConcl" onclick="copyConcl()" title="Copiar conclusão (Ctrl+Shift+C)">📋 Copiar conclusão</button>
+  <button class="tb-btn" id="btnCopiarConcl" onclick="copyConcl()" title="Copiar o resultado (exame, data e conclusão) para colar no prontuário (Ctrl+Shift+C)">📋 Copiar resultado</button>
   <span class="tb-zoom">
     <button id="zoomOut" onclick="zoomDec()">−</button>
     <button id="zoomIn"  onclick="zoomInc()">+</button>
@@ -2794,10 +2794,16 @@ function toast(msg, dur=2800) {
 
 
 /* ═══ Eco-style additions: copy conclusion, JSON import ═══ */
+// v.copia: formato para o prontuário do consultório —
+//   "Doppler de carótidas e vertebrais (dd/mm/aaaa): <conclusão>"
 function copyConcl() {
-  const concl = ST.conclOvr !== null ? ST.conclOvr : RE.buildConcl(ST);
-  navigator.clipboard.writeText(concl).then(
-    () => toast('✓ Conclusão copiada'),
+  const concl = String(ST.conclOvr !== null ? ST.conclOvr : RE.buildConcl(ST)).replace(/\s+/g, ' ').trim();
+  if (!concl) { toast('Conclusão vazia — nada para copiar'); return; }
+  const d = (document.getElementById('f-data') || {}).value || '';
+  const dataBR = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split('-').reverse().join('/') : '';
+  const text = 'Doppler de carótidas e vertebrais' + (dataBR ? ' (' + dataBR + ')' : '') + ': ' + concl;
+  navigator.clipboard.writeText(text).then(
+    () => toast('✓ Resultado copiado'),
     () => toast('Erro ao copiar')
   );
 }
