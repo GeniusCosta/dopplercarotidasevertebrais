@@ -64,7 +64,7 @@ button{cursor:pointer;border:none;background:none}
 /* ═══════════ TOPBAR (eco-style: brand badge, title, version tag, then buttons) ═══════════ */
 .topbar{
   background:var(--hdr);border-bottom:1px solid var(--line);padding:8px 16px;
-  display:flex;align-items:center;gap:12px;flex:0 0 auto;height:48px;
+  display:flex;align-items:center;gap:12px;flex:0 0 auto;min-height:48px;flex-wrap:wrap;
 }
 .tb-brand{
   display:inline-block;padding:3px 10px;border-radius:12px;
@@ -77,6 +77,11 @@ button{cursor:pointer;border:none;background:none}
   border:1px solid var(--accent-d);padding:2px 7px;border-radius:4px;
 }
 .tb-sp{margin-left:auto}
+/* v.barra-75: botões agrupados à direita em duas linhas */
+.topbar .tb-acoes{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 1 auto;min-width:0}
+.topbar .tb-linha{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+/* a barra fica fora do .app: o .app ocupa só o que sobra abaixo dela (antes, 100vh + barra cortava o rodapé) */
+@media screen{ body{display:flex;flex-direction:column} .app{flex:1 1 auto;min-height:0;height:auto} }
 .tb-btn{
   background:var(--panel2);border:1px solid var(--line);color:var(--ink);
   padding:5px 11px;border-radius:6px;font-size:12px;cursor:pointer;transition:border-color .15s;
@@ -462,10 +467,13 @@ button{cursor:pointer;border:none;background:none}
   <span class="tb-brand">ENCOR</span>
   <h1 class="tb-title">Doppler Carótidas e Vertebrais<span class="tb-sub"> · DopCar</span></h1>
   <span class="tb-tag" id="vtag">v.carotida-11.10.4</span>
-  <span class="tb-sp"></span>
+  <div class="tb-acoes">
+  <div class="tb-linha">
   <button class="tb-btn" id="btnPasta" onclick="chooseFolder()" title="Escolher pasta de destino dos PDFs">📁 Pasta PDF</button>
   <button class="tb-btn" id="btnBanco" onclick="swTab('banco')" title="Banco de pacientes (Ctrl+L)">Banco</button>
   <button class="tb-btn" id="btnSalvar" onclick="saveP()" title="Salvar paciente (Ctrl+S)">Salvar</button>
+  </div>
+  <div class="tb-linha">
   <button class="tb-btn" id="btnPDF" onclick="genPDF()" title="Gerar PDF (Ctrl+Shift+S)">PDF</button>
   <button class="tb-btn" id="btnImprimir" onclick="window.print()" title="Imprimir (Ctrl+P)">Imprimir</button>
   <button class="tb-btn" id="btnCopiarConcl" onclick="copyConcl()" title="Copiar o resultado (exame, data e conclusão) para colar no prontuário (Ctrl+Shift+C)">📋 Copiar resultado</button>
@@ -474,6 +482,8 @@ button{cursor:pointer;border:none;background:none}
     <button id="zoomIn"  onclick="zoomInc()">+</button>
   </span>
   <button class="tb-btn primary" id="btnNovo" onclick="newL()" title="Novo laudo (Ctrl+N)">Novo</button>
+  </div>
+  </div>
 </div>
 
 <!-- ═══════════ APP ═══════════ -->
