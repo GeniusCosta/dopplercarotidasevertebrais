@@ -2804,14 +2804,14 @@ function toast(msg, dur=2800) {
 
 
 /* ═══ Eco-style additions: copy conclusion, JSON import ═══ */
-// v.copia: formato para o prontuário do consultório —
-//   "Doppler de carótidas e vertebrais (dd/mm/aaaa): <conclusão>"
+// v.copia: formato para o prontuário (mesmo padrão dos laudos de eco):
+//   DOPPLER DE CARÓTIDAS E VERTEBRAIS (dd/mm/aaaa):  ⏎ (linha em branco) ⏎ um resultado por linha
 function copyConcl() {
-  const concl = String(ST.conclOvr !== null ? ST.conclOvr : RE.buildConcl(ST)).replace(/\s+/g, ' ').trim();
-  if (!concl) { toast('Conclusão vazia — nada para copiar'); return; }
+  const linhas = String(ST.conclOvr !== null ? ST.conclOvr : RE.buildConcl(ST)).split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (!linhas.length) { toast('Conclusão vazia — nada para copiar'); return; }
   const d = (document.getElementById('f-data') || {}).value || '';
   const dataBR = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split('-').reverse().join('/') : '';
-  const text = 'Doppler de carótidas e vertebrais' + (dataBR ? ' (' + dataBR + ')' : '') + ': ' + concl;
+  const text = 'DOPPLER DE CARÓTIDAS E VERTEBRAIS' + (dataBR ? ' (' + dataBR + ')' : '') + ':\n\n' + linhas.join('\n');
   navigator.clipboard.writeText(text).then(
     () => toast('✓ Resultado copiado'),
     () => toast('Erro ao copiar')
